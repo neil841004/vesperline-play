@@ -1,0 +1,143 @@
+/* 祠的 .sh-frame 已統一縮放。左冊、立繪、右頁均以 458 × 222 排版。 */
+.p-codex {
+  display: grid;
+  grid-template-columns: 112px 158px minmax(0, 1fr);
+  grid-template-rows: 23px minmax(0, 1fr) 16px;
+  gap: 3px 5px;
+}
+.p-codex button {
+  appearance: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  line-height: 1;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  text-align: inherit;
+  outline: 0;
+}
+.cx-tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  color: #b6b8ca;
+  border-bottom: 1px solid #534332;
+}
+.cx-tabs button {
+  flex: 1;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.cx-tabs button:hover { color: white; }
+.cx-tabs [aria-pressed=true] {
+  color: var(--gold3);
+  background: linear-gradient(0deg, #49322285, transparent);
+  box-shadow: inset 0 -1px var(--gold3);
+}
+.cx-list, .cx-copy {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #756145 #1b1926;
+  overscroll-behavior: contain;
+}
+.cx-list button {
+  width: 100%;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-bottom: 1px solid #242334;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.cx-list img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.cx-list .cx-locked { color: #a0a2b3; }
+.cx-list .cx-locked img { filter: grayscale(.9) brightness(.96); }
+.cx-count { margin: 0 14px 0 auto; color: var(--gold3); }
+.cx-list [aria-current] {
+  color: #fff;
+  box-shadow: inset 2px 0 var(--zhu);
+  background: linear-gradient(90deg, #692422, #311924);
+}
+.cx-list [aria-current] img { filter: none; }
+.cx-list span { overflow: hidden; text-overflow: ellipsis; }
+.cx-pages {
+  grid-area: 3 / 1;
+  color: var(--gold3);
+  text-align: center;
+  align-self: center;
+}
+.cx-art {
+  grid-area: 2 / 2 / 4;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 46%, #544242, #26202f 55%, #141323 78%, transparent);
+}
+.cx-art::before, .cx-art::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 136px;
+  height: 136px;
+  border: 1px solid #ca9e594c;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #ffc88109;
+}
+.cx-art::after {
+  width: 94px;
+  height: 94px;
+  transform: rotate(45deg);
+  border-radius: 0;
+  border-color: #ca9e5933;
+  box-shadow: none;
+}
+#ui img.cx-portrait { image-rendering: auto; }
+.cx-art .cx-portrait {
+  min-width: 0;
+  width: 100%;
+  height: 188px;
+  object-fit: contain;
+  filter: drop-shadow(1px 4px 3px #05040c99);
+}
+.cx-art .cx-bust {
+  height: auto;
+  max-height: 188px;
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+.p-codex .vs-pixel-icon { image-rendering: pixelated; }
+.cx-art .vs-pixel-icon { width: 86px; height: 86px; object-fit: contain; }
+.cx-copy {
+  grid-area: 2 / 3 / 4;
+  margin-bottom: clamp(0px, (var(--fs) - 10.4px) * 2, 4px);
+  padding: 7px 3px 3px 5px;
+  line-height: 1.31;
+  color: #d1d4e1;
+}
+.cx-tag { color: var(--gold3); }
+.cx-copy h3 {
+  color: var(--paper);
+  font: normal calc(23px * var(--ut))/1.2 var(--kai);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 1px;
+  margin: 2px 0 7px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #584338;
+}
+.cx-copy h4 {
+  margin: 8px 0 2px;
+  font: inherit;
+  color: var(--gold3);
+}
+.cx-copy p { margin: 0; }
+.cx-cores { display: flex; align-items: baseline; gap: 7px; }
+.cx-cores h4 { flex: none; }
+.cx-source { margin-top: 9px; color: #bcc0d1; }
+.cx-source h4 { display: inline; margin-right: 6px; }
+.cx-mystery { display:grid; place-items:center; border:1px solid #726049; background:#292432; color:#cfb47a; font-style:normal; }
+.cx-list .cx-mystery { width:18px; height:18px; flex:none; }
+.cx-art .cx-mystery { width:48px; height:48px; font-size:30px; transform:rotate(-5deg); box-shadow:3px 3px #100e18; }
