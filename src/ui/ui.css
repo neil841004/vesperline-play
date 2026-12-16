@@ -165,6 +165,22 @@ body { display: flex; align-items: center; justify-content: center; font-family:
   mask:linear-gradient(to right,#000 10px,transparent 10px calc(100% - 10px),#000 0),linear-gradient(#000 10px,transparent 10px calc(100% - 10px),#000 0);
   mask-composite:intersect;
 }
+.kh-slot.kh-ultimate.charged {
+  --edge:#ffcc60; --light:#fff4b5; --halo:#ed8123ba;
+  box-shadow:0 0 0 1px #261124,0 0 9px #ffb33999,inset 0 0 0 2px #462135,inset 0 0 10px #ff932d8c;
+}
+.kh-ultimate.charged::after {
+  content:''; position:absolute; pointer-events:none; inset:-4px; z-index:2;
+  background:linear-gradient(112deg,transparent 34%,#ffe38a55 44%,#fffad998 48%,transparent 52%) 120% 0/300% 100% no-repeat;
+  animation:domain-sheen 2.8s ease-in-out infinite;
+}
+.kh-ultimate.charged::before { animation:domain-bloom .5s ease-out,domain-glow 2s .5s ease-in-out infinite; }
+@keyframes domain-sheen { 0% { background-position:115% 0 } 33%,100% { background-position:-15% 0 } }
+@keyframes domain-bloom { from { transform:scale(1.35); opacity:0 } 60% { opacity:1; filter:drop-shadow(0 0 4px #ffdb66) } }
+@keyframes domain-glow { 50% { transform:scale(1.07); filter:drop-shadow(0 0 2px #ffbc46) } }
+@media (prefers-reduced-motion:reduce) {
+  .kh-ultimate.charged::before,.kh-ultimate.charged::after { animation:none }
+}
 .kh-slot.kh-ultimate .kh-key { top:-3px; left:-3px; translate:0; z-index:4; padding:1px 3px 2px; font:bold 10px/10px monospace; background:var(--light); color:#181020; box-shadow:0 0 0 1px #130d1b; text-shadow:none; }
 .kh-ultimate .kh-sec { top:3px; right:4px; bottom:auto; color:var(--light); font:bold 8px/9px monospace; }
 .kh-slot.kh-ultimate .kh-ico { display:grid; place-items:center; inset:9px auto auto 50%; translate:-50%; width:30px; height:30px; color:var(--light); font:23px/1 var(--kai); }
@@ -205,19 +221,7 @@ body { display: flex; align-items: center; justify-content: center; font-family:
 .kh-boss-bar { position: relative; height: 3px; background: var(--ink); outline: 1px solid var(--ln); box-shadow: 0 0 0 2px rgba(5, 4, 12, .6); }
 .kh-boss-bar::before, .kh-boss-bar::after { content: ''; position: absolute; top: -3px; width: 1px; height: 9px; background: var(--tx2); }
 .kh-boss-bar::before { left: -5px; } .kh-boss-bar::after { right: -5px; }
-/* 無敵／閃避使用冷色鎖頭與條紋，生命比例不變。菁英保留兩端金飾。 */
-.kh-guard { position:absolute; left:0; top:0; pointer-events:none; text-align:center; width:max-content; min-width:26px; }
-.kh-guard-label { display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; font:9px/10px var(--kai); color:#e0f6ff; background:#101323ed; padding:1px 3px; text-shadow:none; }
-.kh-guard-label::before { content:''; width:7px; height:8px; background:#a8e6ff; clip-path:polygon(0 100%,0 38%,14% 38%,14% 12%,29% 12%,29% 0,71% 0,71% 12%,86% 12%,86% 38%,71% 38%,71% 22%,29% 22%,29% 38%,100% 38%,100% 100%,57% 100%,57% 63%,43% 63%,43% 100%); }
-.kh-guard-hp { position:relative; height:3px; background:#283244; outline:1px solid #0c1020; }
-.kh-guard-hp b, .kh-boss.guarded .kh-boss-bar b { display:block; height:100%; background:repeating-linear-gradient(-55deg,#acc9d9 0 2px,#638199 2px 4px); }
-.kh-guard.elite { min-width:36px; }
-.kh-guard.elite .kh-guard-hp { height:4px; box-shadow:0 0 0 1px #af8dd7; }
-.kh-guard.elite .kh-guard-hp::before, .kh-guard.elite .kh-guard-hp::after { content:''; position:absolute; top:0; width:4px; height:4px; rotate:45deg; background:#ffdc96; box-shadow:0 0 0 1px #241632; }
-.kh-guard.elite .kh-guard-hp::before { left:-2px; }
-.kh-guard.elite .kh-guard-hp::after { right:-2px; }
-.kh-boss.guarded .kh-boss-bar { outline-color:#81a3b7; background:#172030; }
-.kh-boss.guarded .kh-guard-label { font-size:11px; color:#bceaff; border:1px solid #81a3b7; }
+.kh-boss.guarded .kh-boss-bar b { background: #a0a0a0; }
 .kh-boss-bar b { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #8f9384, var(--bone)); }
 .kh-boss-armor { position: relative; height: 1px; margin: 3px 30px 0; background: rgba(233, 236, 242, .14); visibility: hidden; }
 .kh-boss-armor.on, .kh-boss-armor.brk { visibility: visible; }
@@ -231,6 +235,26 @@ body { display: flex; align-items: center; justify-content: center; font-family:
 #ui .vs-prompt { position: absolute; left: 0; top: 0; z-index: 35; padding: 1px 5px !important; background: rgba(13, 11, 26, .92) !important; color: var(--tx) !important; border: 1px solid var(--ln) !important; font-size: var(--fsw) !important; line-height: calc(11px * var(--uk)) !important; white-space: nowrap; box-shadow: 0 0 0 1px var(--ink); text-shadow: none; }
 #ui .vs-prompt span { color: var(--tx) !important; }
 #ui .vs-prompt .k, #ui .vs-prompt span:first-child { color: var(--ink) !important; background: var(--tx); padding: 0 2px; margin-right: 3px; }
+/* 封印名稱與通行條件共用墨底，讓小字不用靠四面描邊來抵消地面紋理。 */
+#ui .vs-prompt.kh-seal-hint {
+  width: max-content; max-width: 300px; white-space: normal; text-align: center;
+  background: rgba(13, 11, 26, .96) !important; border-color: #987441 !important;
+  padding: calc(4px * var(--uk)) calc(10px * var(--uk)) !important;
+}
+/* 排程會暫停教學計時，這裡也避開第一幀與原本的淡出過渡。 */
+.kh-seal-hint ~ .dl-root.tipm { display: none; }
+.kh-seal-name {
+  display: flex; align-items: center; justify-content: center; gap: .55em;
+  font-size: calc(1.25 * var(--fsw)); line-height: 1.25; color: var(--amb-hi);
+}
+.kh-seal-name::before, .kh-seal-name::after {
+  content: ""; width: 1.5em; height: 1px; background: #987441;
+}
+.kh-seal-rule {
+  margin-top: calc(2px * var(--uk)); line-height: 1.45; color: #fff9ed;
+  font-family: 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif;
+  font-size: calc(1.12 * var(--fsw)); -webkit-font-smoothing: antialiased;
+}
 #ui .vs-prompt.vx-exec { border-color: var(--zhu) !important; }
 #ui .vs-prompt.vx-exec span:last-child { color: var(--zhu-hi) !important; }
 /* 舊教學列（ui/tutorial.js 仍維護狀態）：畫面改由對話框（ui/dialogue.js）呈現 */
